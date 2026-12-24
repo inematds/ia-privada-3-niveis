@@ -28,6 +28,34 @@ cifras en la guía.
 Antes de empezar: [`kit/USO-RESPONSAVEL.md`](kit/USO-RESPONSAVEL.md) (en portugués) y el cuadrante
 ([`kit/guias/1-quadrante.md`](kit/guias/1-quadrante.md)) (en portugués).
 
+## Cuánto cuesta
+
+La guía, el kit y la IA que se ejecuta en tu computadora son gratis: solo pagas la luz y no hay cobro por uso. Si quieres la IA en un servidor alquilado (VPS), hay mensualidad: revisa el precio en el sitio oficial. Una suscripción de IA solo si quieres que un asistente lo instale por ti.
+
+- **🧠 IA:** Opcional: un asistente como Claude Code o Codex sigue los prompts del kit e instala todo. Eso consume el límite de tu plan. Puedes hacerlo a mano, sin él.
+- **⚙️ Programa, sin IA:** Los scripts en Python eligen el modelo, miden la velocidad y comprueban el puerto. Ollama ejecuta la IA en tu máquina, sin cobro por palabra.
+- **🔌 Servicio externo:** Ninguna API de pago en los scripts. Tailscale, que conecta tus dispositivos, es gratis para uso personal. La VPS del Camino B es opcional y tiene mensualidad.
+
+## Qué incluye el kit
+
+Este kit te ayuda a tener una IA privada en tu computadora, con el modelo que cabe en ella, y a usarla desde el celular sin abrir un puerto en internet. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Prueba del cuadrante](kit/scripts/quadrante.py)**: hace dos preguntas, sobre confidencialidad y rechazo, y dice si tu caso requiere IA en la nube o local, normal o sin censura.
+- **[Selector de modelo](kit/scripts/escolhe_modelo.py)**: lee la memoria y el disco y muestra el mejor modelo normal y el mejor sin censura que caben. No descarga nada por su cuenta.
+- **[Medidor de velocidad y puerto](kit/scripts/checa_local.py)**: le hace una pregunta al modelo, mide la velocidad y avisa si el puerto de Ollama está abierto a la red.
+- **[3 prompts para tu asistente](kit/prompts)**: guían a tu IA para instalar el modelo, usar el de casa en otros dispositivos o descargar uno más pequeño en un servidor alquilado.
+- **[4 guías paso a paso](kit/guias)**: explican dónde ejecutar la IA, cómo instalarla, cómo dejarla siempre encendida y cómo hablar con ella por voz.
+
+**Lo que viene incluido**
+
+- **[Lista de modelos](kit/modelos.json)**: reúne 7 tamaños de modelo, cada uno en versión normal y sin censura, con el espacio que ocupa y para qué sirve.
+- **[Reglas de uso responsable (en portugués)](kit/USO-RESPONSAVEL.md)**: muestra los cuidados con el modelo sin censura y cuándo es mejor quedarse con el normal.
+- **[Ejemplo para usar con voz](kit/config/jarvis-cerebros.exemplo.json)**: trae dos modelos listos para adaptar y copiar en la configuración de Jarvis Local, otro kit gratuito, de voz.
+- **[Mediciones reales](kit/verificacao)**: guarda 7 pruebas hechas en una computadora con tarjeta gráfica y en un servidor alquilado, con velocidad y respuesta.
+- **[Pruebas automáticas](kit/testes/test_kit.py)**: comprueban, sin internet, si la elección del modelo, el cuadrante y la lectura del puerto funcionan como se espera.
+
 ## El proceso, de principio a fin
 
 Quién lo hace: 🧠 tú en una sesión con el asistente · ⚙️ script del kit · 🤖 agente/modelo.

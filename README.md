@@ -27,6 +27,34 @@ vídeo de casa pelo Tailscale, ou um modelo pequeno numa VPS. Tudo medido de ver
 Antes de tudo: [`kit/USO-RESPONSAVEL.md`](kit/USO-RESPONSAVEL.md) e o quadrante
 ([`kit/guias/1-quadrante.md`](kit/guias/1-quadrante.md)).
 
+## Quanto custa
+
+O guia, o kit e a IA que roda no seu computador são grátis: você paga só a luz e não há cobrança por uso. Se quiser a IA num servidor alugado (VPS), há mensalidade: confira o preço no site oficial. Assinatura de IA só se quiser um assistente instalando por você.
+
+- **🧠 IA:** Opcional: um assistente como Claude Code ou Codex segue os prompts do kit e instala tudo. Isso gasta o limite do seu plano. Dá para fazer à mão, sem ele.
+- **⚙️ Programa, sem IA:** Os scripts em Python escolhem o modelo, medem a velocidade e conferem a porta. O Ollama roda a IA na sua máquina, sem conta por palavra.
+- **🔌 Serviço externo:** Nenhuma API paga nos scripts. O Tailscale, que liga seus aparelhos, é grátis para uso pessoal. A VPS do caminho B é opcional e tem mensalidade.
+
+## O que vem no kit
+
+Este kit serve para ter uma IA privada no seu computador, com o modelo que cabe nele, e usá-la do celular sem abrir porta na internet. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Teste do quadrante](kit/scripts/quadrante.py)**: faz duas perguntas, sobre sigilo e recusa, e diz se o seu caso pede IA na nuvem ou local, normal ou sem censura.
+- **[Escolhedor de modelo](kit/scripts/escolhe_modelo.py)**: lê a memória e o disco e mostra o melhor modelo normal e o melhor sem censura que cabem. Não baixa nada sozinho.
+- **[Medidor de velocidade e porta](kit/scripts/checa_local.py)**: faz uma pergunta ao modelo, mede a velocidade e avisa se a porta do Ollama está aberta para a rede.
+- **[3 prompts para o seu assistente](kit/prompts)**: orientam a sua IA a instalar o modelo, usar o de casa em outros aparelhos ou baixar um menor num servidor alugado.
+- **[4 guias passo a passo](kit/guias)**: explicam onde rodar a IA, como instalar, como deixar sempre ligada e como falar com ela por voz.
+
+**O que vem junto**
+
+- **[Lista de modelos](kit/modelos.json)**: reúne 7 tamanhos de modelo, cada um em versão normal e sem censura, com o espaço que ocupa e para que serve.
+- **[Regras de uso responsável](kit/USO-RESPONSAVEL.md)**: mostra os cuidados com o modelo sem censura e quando é melhor ficar com o normal.
+- **[Exemplo para usar com voz](kit/config/jarvis-cerebros.exemplo.json)**: traz dois modelos prontos para adaptar e copiar na configuração do Jarvis Local, outro kit gratuito, de voz.
+- **[Medições reais](kit/verificacao)**: guarda 7 testes feitos em computador com placa de vídeo e em servidor alugado, com velocidade e resposta.
+- **[Testes automáticos](kit/testes/test_kit.py)**: confere, sem internet, se a escolha do modelo, o quadrante e a leitura da porta funcionam como esperado.
+
 ## O processo, do início ao fim
 
 Quem faz: 🧠 você numa sessão com o assistente · ⚙️ script do kit · 🤖 agente/modelo.

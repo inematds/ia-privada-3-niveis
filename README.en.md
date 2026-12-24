@@ -27,6 +27,34 @@ Tailscale, or a small model on a VPS. Everything is measured for real, with the 
 Before anything else: [`kit/USO-RESPONSAVEL.md`](kit/USO-RESPONSAVEL.md) (in Portuguese) and the quadrant
 ([`kit/guias/1-quadrante.md`](kit/guias/1-quadrante.md)) (in Portuguese).
 
+## How much it costs
+
+The guide, the kit, and the AI that runs on your computer are free: you pay only for electricity, and there is no usage-based charge. If you want the AI on a rented server (VPS), there is a monthly fee: check the price on the official site. An AI subscription is only needed if you want an assistant to install everything for you.
+
+- **🧠 AI:** Optional: an assistant like Claude Code or Codex follows the kit's prompts and installs everything. This uses up your plan's limit. You can do it by hand, without one.
+- **⚙️ Software, no AI:** The Python scripts choose the model, measure speed, and check the port. Ollama runs the AI on your machine, with no per-word billing.
+- **🔌 External service:** No paid APIs in the scripts. Tailscale, which connects your devices, is free for personal use. The Path B VPS is optional and has a monthly fee.
+
+## What’s in the kit
+
+This kit helps you have a private AI on your own computer, with the model that fits it, and use it from your phone without opening a port to the internet. Here’s what you get:
+
+**The main pieces**
+
+- **[Quadrant test](kit/scripts/quadrante.py)**: asks two questions, about confidentiality and refusals, and tells you whether your case calls for cloud or local AI, standard or uncensored.
+- **[Model picker](kit/scripts/escolhe_modelo.py)**: reads your memory and disk and shows the best standard model and the best uncensored model that fit. It does not download anything on its own.
+- **[Speed and port checker](kit/scripts/checa_local.py)**: asks the model a question, measures the speed, and warns you if the Ollama port is open to the network.
+- **[3 prompts for your assistant](kit/prompts)**: guide your AI to install the model, use the one at home on other devices, or download a smaller one on a rented server.
+- **[4 step-by-step guides](kit/guias)**: explain where to run the AI, how to install it, how to keep it always on, and how to talk to it by voice.
+
+**What comes with it**
+
+- **[Model list](kit/modelos.json)**: gathers 7 model sizes, each in a standard and an uncensored version, with the space it takes up and what it is good for.
+- **[Responsible use rules (in Portuguese)](kit/USO-RESPONSAVEL.md)**: shows the precautions to take with the uncensored model and when it is better to stick with the standard one.
+- **[Voice usage example](kit/config/jarvis-cerebros.exemplo.json)**: includes two ready-made templates to adapt and copy into the configuration of Jarvis Local, another free kit, for voice.
+- **[Real measurements](kit/verificacao)**: keeps 7 tests run on a computer with a graphics card and on a rented server, with speed and response.
+- **[Automated tests](kit/testes/test_kit.py)**: check, without internet, whether the model selection, the quadrant, and the port reading work as expected.
+
 ## The process, from start to finish
 
 Who does what: 🧠 you in a session with the assistant · ⚙️ kit script · 🤖 agent/model.

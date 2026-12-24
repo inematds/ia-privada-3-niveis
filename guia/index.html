@@ -99,7 +99,7 @@
   .phase .d span{color:var(--mut);font-size:.92rem}
   footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
   .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
-</style>
+/* lista do kit (D41) */.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}@media(max-width:820px){.duas{grid-template-columns:1fr}}.bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.lista{list-style:none;margin:0;padding:0}.lista li{padding:12px 0;border-top:1px solid var(--line)}.lista li:first-child{border-top:none}.lista strong{font-weight:600;display:block}.lista span{color:var(--mut);font-size:.97rem}</style>
 <style>
   .quad{display:grid;grid-template-columns:120px 1fr 1fr;gap:10px;margin-top:8px}
   .quad .h{font-family:Sora;font-weight:600;font-size:.8rem;color:var(--mut);display:flex;align-items:center;justify-content:center;text-align:center;padding:6px}
@@ -170,7 +170,7 @@
 </header>
 
 <section id="resumo" class="resumo"><div class="wrap">
-  <span class="chip">Em resumo</span>
+  <span class="kicker chip">Para que serve este kit</span>
   <p>Este é um kit gratuito para rodar um modelo de IA aberto no seu próprio computador, sem mandar seus dados para nenhuma empresa. Ele serve para quem lida com informação sensível (exames, contratos, finanças, logs) ou precisa de um modelo que não recuse tarefas legítimas. Um script olha a sua máquina e indica o melhor modelo normal e o melhor sem censura que cabem nela. Outro mede a velocidade e confere se a porta está fechada. Para usar de qualquer lugar, o kit liga seus aparelhos por uma rede privada (Tailscale). Você precisa de Python 3.10+, do Ollama e, para usar fora de casa, de uma conta gratuita no Tailscale.</p>
 </div></section>
 
@@ -249,6 +249,56 @@
     <div class="card"><h3>⏳ A 1ª pergunta demora</h3><p>Carregar o modelo levou 16 a 47 s na VPS. Depois ele fica 5 minutos na memória e responde direto.</p></div>
     <div class="card"><h3>🔓 Sem censura não é mais lento</h3><p>O sem censura e o normal do mesmo tamanho ficaram na mesma faixa de velocidade.</p></div>
   </div>
+</div></section>
+
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<span class="kicker chip">Quanto custa</span>
+<h2>O que é grátis e o que gasta IA</h2>
+<p class="sub">O guia, o kit e a IA que roda no seu computador são grátis: você paga só a luz e não há cobrança por uso. Se quiser a IA num servidor alugado (VPS), há mensalidade: confira o preço no site oficial. Assinatura de IA só se quiser um assistente instalando por você.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>Opcional: um assistente como Claude Code ou Codex segue os prompts do kit e instala tudo. Isso gasta o limite do seu plano. Dá para fazer à mão, sem ele.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sem IA</h3><p>Os scripts em Python escolhem o modelo, medem a velocidade e conferem a porta. O Ollama roda a IA na sua máquina, sem conta por palavra.</p></div>
+<div class="cu-c"><h3>🔌 Serviço externo</h3><p>Nenhuma API paga nos scripts. O Tailscale, que liga seus aparelhos, é grátis para uso pessoal. A VPS do caminho B é opcional e tem mensalidade.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quem faz</th><th>O que gasta</th><th>Onde se troca o modelo</th></tr>
+<tr><td data-l="Etapa">Decidir entre IA local ou na nuvem, normal ou sem censura</td><td data-l="Quem faz">⚙️ programa</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Pedir a um assistente para instalar e escolher (opcional)</td><td data-l="Quem faz">🧠 IA da sua assinatura</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo">o modelo da sessão aberta</td></tr>
+<tr><td data-l="Etapa">Ver qual modelo cabe na sua máquina</td><td data-l="Quem faz">⚙️ programa</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Medir a velocidade do modelo baixado</td><td data-l="Quem faz">⚙️ programa, com a IA local</td><td data-l="O que gasta">grátis, só luz</td><td data-l="Onde se troca o modelo"><code>--modelo</code></td></tr>
+<tr><td data-l="Etapa">Usar a IA de casa em outros aparelhos pelo Tailscale (caminho A)</td><td data-l="Quem faz">🙋 você</td><td data-l="O que gasta">grátis para uso pessoal, só luz</td><td data-l="Onde se troca o modelo">o modelo baixado na máquina de casa (<code>--modelo</code>)</td></tr>
+<tr><td data-l="Etapa">Deixar um modelo pequeno ligado numa VPS (caminho B, opcional)</td><td data-l="Quem faz">🙋 você</td><td data-l="O que gasta">mensalidade da VPS</td><td data-l="Onde se troca o modelo">o modelo que você baixa com <code>ollama pull</code></td></tr>
+<tr><td data-l="Etapa">Conversar por voz com o Jarvis Local (opcional)</td><td data-l="Quem faz">⚙️ programa, com a IA local</td><td data-l="O que gasta">grátis, só luz</td><td data-l="Onde se troca o modelo"><code>modelo</code></td></tr>
+</table></div>
+<p class="cu-n">A lista de modelos que o kit sugere fica em <code>kit/modelos.json</code>; o que encarece é alugar a VPS, e a do caminho B pede 8 GB de memória ou mais.</p>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<span class="kicker chip">O que vem no kit</span>
+<h2>Tudo o que você recebe, em uma lista</h2>
+<p class="sub">Este kit serve para ter uma IA privada no seu computador, com o modelo que cabe nele, e usá-la do celular sem abrir porta na internet. Para isso, você recebe tudo o que está na lista abaixo. O kit é grátis e fica numa pasta só; você roda os programas com Python ou pede ao seu assistente de IA.</p>
+<div class="duas">
+<div class="bloco">
+<h3>As peças principais</h3>
+<ul class="lista sim">
+<li><div><strong>Teste do quadrante</strong><span>faz duas perguntas, sobre sigilo e recusa, e diz se o seu caso pede IA na nuvem ou local, normal ou sem censura.</span></div></li>
+<li><div><strong>Escolhedor de modelo</strong><span>lê a memória e o disco e mostra o melhor modelo normal e o melhor sem censura que cabem. Não baixa nada sozinho.</span></div></li>
+<li><div><strong>Medidor de velocidade e porta</strong><span>faz uma pergunta ao modelo, mede a velocidade e avisa se a porta do Ollama está aberta para a rede.</span></div></li>
+<li><div><strong>3 prompts para o seu assistente</strong><span>orientam a sua IA a instalar o modelo, usar o de casa em outros aparelhos ou baixar um menor num servidor alugado.</span></div></li>
+<li><div><strong>4 guias passo a passo</strong><span>explicam onde rodar a IA, como instalar, como deixar sempre ligada e como falar com ela por voz.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O que vem junto</h3>
+<ul class="lista sim">
+<li><div><strong>Lista de modelos</strong><span>reúne 7 tamanhos de modelo, cada um em versão normal e sem censura, com o espaço que ocupa e para que serve.</span></div></li>
+<li><div><strong>Regras de uso responsável</strong><span>mostra os cuidados com o modelo sem censura e quando é melhor ficar com o normal.</span></div></li>
+<li><div><strong>Exemplo para usar com voz</strong><span>traz dois modelos prontos para adaptar e copiar na configuração do Jarvis Local, outro kit gratuito, de voz.</span></div></li>
+<li><div><strong>Medições reais</strong><span>guarda 7 testes feitos em computador com placa de vídeo e em servidor alugado, com velocidade e resposta.</span></div></li>
+<li><div><strong>Testes automáticos</strong><span>confere, sem internet, se a escolha do modelo, o quadrante e a leitura da porta funcionam como esperado.</span></div></li>
+</ul>
+</div>
+</div>
 </div></section>
 
 <section id="pre"><div class="wrap">
